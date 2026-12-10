@@ -1,35 +1,16 @@
 import React from "react";
-import { graphql, Link, useStaticQuery } from "gatsby";
-import { faGithub, faLinkedin, faXTwitter } from "@fortawesome/free-brands-svg-icons";
-import { faEnvelope, faGlobe } from "@fortawesome/free-solid-svg-icons";
+import { Link } from "gatsby";
+import { faGlobe } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { contactLinks } from "../data/contact-links";
 import Seo from "../components/seo";
 import "./styles.scss";
 import "./links.scss";
 
-const email = "anson@ascl.me";
-const profiles = [
-  { name: "LinkedIn", key: "linkedin", icon: faLinkedin },
-  { name: "GitHub", key: "github", icon: faGithub },
-  { name: "X", key: "twitter", icon: faXTwitter },
-];
+const { email, linkedin, instagram, github, x } = contactLinks;
+const profiles = [linkedin, instagram, github, x];
 
 const LinksPage: React.FC = () => {
-  const { site } = useStaticQuery<{
-    site: { siteMetadata: { links: { iconName: string; link: string }[] } };
-  }>(graphql`
-    query {
-      site {
-        siteMetadata {
-          links {
-            iconName
-            link
-          }
-        }
-      }
-    }
-  `);
-
   return (
     <main className="link-section">
       <div className="link-layout columns is-desktop is-vcentered is-variable is-6 mx-auto">
@@ -45,22 +26,17 @@ const LinksPage: React.FC = () => {
             <span>View portfolio <small>Work, experience &amp; projects</small></span>
             <span className="link-arrow" aria-hidden="true">→</span>
           </Link>
-          <a href={`mailto:${email}`} className="button is-fullwidth link-link">
-            <FontAwesomeIcon icon={faEnvelope} fixedWidth aria-hidden="true" />
-            <span>Email Anson <small>{email}</small></span>
+          <a href={email.href} className="button is-fullwidth link-link">
+            <FontAwesomeIcon icon={email.icon} fixedWidth aria-hidden="true" />
+            <span>Email Anson <small>{email.address}</small></span>
           </a>
-          {profiles.map(({ name, key, icon }) => {
-            const profile = site.siteMetadata.links.find(({ iconName }) => iconName === key);
-            if (!profile) return null;
-
-            return (
-              <a key={key} href={profile.link} className="button is-fullwidth link-link" target="_blank" rel="noopener noreferrer">
-                <FontAwesomeIcon icon={icon} fixedWidth aria-hidden="true" />
-                <span>{name}</span>
-                <span className="link-arrow" aria-hidden="true">↗</span>
-              </a>
-            );
-          })}
+          {profiles.map(({ label, href, icon }) => (
+            <a key={href} href={href} className="button is-fullwidth link-link" target="_blank" rel="noopener noreferrer">
+              <FontAwesomeIcon icon={icon} fixedWidth aria-hidden="true" />
+              <span>{label}</span>
+              <span className="link-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
         </nav>
       </div>
     </main>
