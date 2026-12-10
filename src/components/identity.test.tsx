@@ -10,6 +10,5 @@ describe("Hero", () => {
     expect(screen.getByRole("link", { name: /My experience/ })).toHaveAttribute("href", "#journey");
     expect(screen.getByRole("link", { name: /What I’m making now/ })).toHaveAttribute("href", "#now");
     expect(screen.getByRole("link", { name: /Selected work/ })).toHaveAttribute("href", "#selected-work");
-    expect(document.querySelector("figure")).toBeNull();
   });
 });

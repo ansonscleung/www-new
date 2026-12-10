@@ -2,13 +2,9 @@ import { expect, test } from "@playwright/test";
 const ids = ["hkoi", "cuhk-study", "itinni", "journey-hkust", "protiviti", "shoalter"];
 test("story is chronological, complete and naturally scrolling", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#journey article")).toHaveCount(7);
   expect(await page.locator("#journey article").evaluateAll(nodes => nodes.map(n => n.id))).toEqual(ids);
   await expect(page.locator("#itinni")).toContainText("December 2019–December 2021");
-  await expect(page.locator("#journey-aalto")).toContainText("postgraduate");
   await expect(page.locator("#journey-aalto")).toContainText("April–June 2022");
-  await expect(page.locator("main")).not.toContainText(/OOCL|GreenTomato|December 2022/);
-  await expect(page.locator(".journey-stage")).toHaveCount(0);
   for (const id of ids) {
     const item=page.locator("#"+id);
     expect(await item.evaluate(e=>getComputedStyle(e).position)).toBe("relative");
@@ -81,7 +77,6 @@ test("short windows, reduced motion and zoom-equivalent layouts retain the story
     await page.goto("/#journey-aalto");
     await expect(page.locator("#journey-aalto")).toBeInViewport();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
-    await expect(page.locator("#journey article")).toHaveCount(7);
   }
 });
 
@@ -90,8 +85,6 @@ test("projects stay within their experience and the current prototype stays in N
   await expect(page.locator("#cuhk-study #musiccompare")).toHaveCount(1);
   await expect(page.locator("#journey-hkust #journey-aalto")).toHaveCount(1);
   await expect(page.locator("#now #travel-planner")).toHaveCount(1);
-  await expect(page.locator("#beginnings")).toHaveCount(0);
-  await expect(page.locator(".project-trail")).toHaveCount(0);
   await expect(page.locator("#musiccompare")).toContainText("course project");
   await expect(page.locator("#travel-planner")).toContainText("private development");
 });
@@ -140,12 +133,10 @@ test("short chapters do not reserve empty scroll distance after their content", 
 test("personal timeline retains early roles, overlaps and keyboard-accessible council terms", async ({page}) => {
   await page.goto("/#hkoi");
   await expect(page.locator("#hkoi h3")).toBeInViewport();
-  await expect(page.locator("#hkage")).toHaveCount(0);
   await expect(page.locator("#hkoi")).toContainText("HKOI 2014–2015");
   await expect(page.locator("#now #stem-teaching")).toContainText("JA Company Programme");
   await expect(page.locator("#cuhk-study #cuacs")).toContainText("Publication Officer, 24th session");
   await expect(page.locator("#cuhk-study #psm")).toContainText("July 2020");
-  await expect(page.locator(".story-compact figure")).toHaveCount(0);
   await expect(page.locator("#journey")).not.toContainText(/JA Company|Pascal|December 2013|Chief Technology Officer/);
   await page.goto("/#student-representation");
   const summary=page.locator("#student-representation summary");

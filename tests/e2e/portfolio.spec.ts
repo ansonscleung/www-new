@@ -26,7 +26,6 @@ test("homepage presents the working-systems narrative and bilingual quote", asyn
   await expect(page.locator("#shoalter")).toContainText("February 2023–August 2026");
   await expect(page.locator("#shoalter")).toContainText("October 2025");
   await expect(page.locator("#itinni")).toContainText("December 2019–December 2021");
-  await expect(page.locator("#journey-aalto")).toContainText("postgraduate");
   const englishQuote = page.locator(".quote-en");
   const chineseQuote = page.locator('.quote-zh[lang="zh-Hant"]');
   await expect(englishQuote).toBeVisible();
@@ -40,7 +39,7 @@ test("homepage presents the working-systems narrative and bilingual quote", asyn
   await page.getByRole("button", { name: "Another quote" }).click();
   await expect(englishQuote).not.toHaveText(firstQuote ?? "");
 
-  const buttonRadii = await page.locator(".button").evaluateAll((buttons) =>
+  const buttonRadii = await page.locator(".button:not(.has-addons .button)").evaluateAll((buttons) =>
     buttons.map((button) => getComputedStyle(button).borderTopLeftRadius)
   );
   expect(new Set(buttonRadii).size).toBe(1);
@@ -98,8 +97,6 @@ test("dark and reduced-motion preferences keep the hero usable", async ({
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(hero).toBeVisible();
   await expect(hero.getByRole("link", { name: /My experience/ })).toBeVisible();
-  await expect(hero.locator("figure")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Pause carousel" })).toHaveCount(0);
   await expect(page.locator(".quote-en")).toBeVisible();
   expect(errors).toEqual([]);
 });

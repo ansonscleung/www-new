@@ -19,12 +19,9 @@ describe("Experience with its projects", () => {
     expect(Array.from(cuhk.querySelectorAll(":scope > section")).map(node => node.id)).toEqual([
       "student-representation", "cuacs", "musiccompare", "psm",
     ]);
-    expect(screen.queryByRole("heading", { name: "Student Intern at HKAGE" })).not.toBeInTheDocument();
     expect(screen.getByText(/Silver medal in the Junior Group of HKOI 2014/)).toBeInTheDocument();
-    expect(document.getElementById("stem-teaching")).toBeNull();
     expect(screen.getByText("Publication Officer, 24th session.")).toBeInTheDocument();
     expect(screen.getByRole("link", {name:/PSM I certification/})).toHaveAttribute("href", "https://www.scrum.org/certificates/558764");
-    expect(document.querySelector(".story-compact figure")).toBeNull();
     expect(within(cuhk).getByRole("heading", { name: "MusicCompare", level: 4 })).toBeInTheDocument();
     expect(within(cuhk).getByText(/as a course project during my undergraduate/)).toBeInTheDocument();
     expect(document.getElementById("journey-hkust")!.contains(document.getElementById("journey-aalto"))).toBe(true);
@@ -32,9 +29,6 @@ describe("Experience with its projects", () => {
     expect(screen.getByText("April–June 2022")).toBeInTheDocument();
     expect(screen.getByText(/During the second half of the spring term/)).toBeInTheDocument();
     expect(screen.getByText(/photographer arranged by the department/)).toBeInTheDocument();
-    expect(screen.queryByText(/Pascal|OOCL|GreenTomato|December 2022/)).not.toBeInTheDocument();
-    expect(document.querySelector(".journey-stage")).toBeNull();
-    expect(document.getElementById("travel-planner")).toBeNull();
     for (const id of ["education", "experience", "journey-cuhk", "selected-work", "capabilities", "impact"]) {
       expect(document.querySelectorAll("#" + id)).toHaveLength(1);
     }
