@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const port = process.env.PORTFOLIO_TEST_PORT ?? "8000";
+const port = process.env.PORTFOLIO_TEST_PORT ?? "9000";
 const baseURL = "http://127.0.0.1:" + port;
 
 export default defineConfig({
@@ -13,10 +13,11 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   webServer: {
-    command: "yarn develop --host 127.0.0.1 --port " + port,
+    // Test Gatsby's generated HTML so the no-JavaScript checks exercise the deployed output.
+    command: "yarn build && yarn serve --host 127.0.0.1 --port " + port,
     url: baseURL,
     reuseExistingServer: !process.env.CI,
-    timeout: 180_000,
+    timeout: 300_000,
   },
   projects: [
     {
